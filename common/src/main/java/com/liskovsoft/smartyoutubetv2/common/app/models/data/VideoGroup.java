@@ -454,6 +454,8 @@ public class VideoGroup {
     }
 
     public void add(int idx, Video video) {
+        SeenChannels.report(this, video);
+
         if (video == null || video.isEmpty() || isChannelBlocked(video) || isWatchedSuggestion(video)) {
             return;
         }
